@@ -52,6 +52,57 @@ namespace Janari0.Services.Migrations
                     b.ToTable("Buyer", (string)null);
                 });
 
+            modelBuilder.Entity("Janari0.Services.Database.Challenge14072025", b =>
+                {
+                    b.Property<int>("Challenge14072025Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Challenge14072025Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("NumberOfTasksNeeded")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("int");
+
+                    b.HasKey("Challenge14072025Id");
+
+                    b.ToTable("Challenge14072025s");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.ChallengeReward14072025", b =>
+                {
+                    b.Property<int>("ChallengeReward14072025Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ChallengeReward14072025Id"));
+
+                    b.Property<int>("ChallengeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HoursToComplete")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RewardType")
+                        .HasColumnType("int");
+
+                    b.HasKey("ChallengeReward14072025Id");
+
+                    b.HasIndex("ChallengeId");
+
+                    b.ToTable("ChallengeReward14072025s");
+                });
+
             modelBuilder.Entity("Janari0.Services.Database.Location", b =>
                 {
                     b.Property<int>("LocationId")
@@ -70,7 +121,7 @@ namespace Janari0.Services.Migrations
                     b.HasKey("LocationId")
                         .HasName("PK__Location__E7FEA477CE391E6B");
 
-                    b.ToTable("Locations", (string)null);
+                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Order", b =>
@@ -107,7 +158,7 @@ namespace Janari0.Services.Migrations
 
                     b.HasIndex("BuyerId");
 
-                    b.ToTable("Orders", (string)null);
+                    b.ToTable("Orders");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.OrderItem", b =>
@@ -130,7 +181,11 @@ namespace Janari0.Services.Migrations
                     b.HasKey("OrderItemId")
                         .HasName("PK__OrderIte__57ED06A1F935D222");
 
-                    b.ToTable("OrderItems", (string)null);
+                    b.HasIndex("OrderId");
+
+                    b.HasIndex("ProductSaleId");
+
+                    b.ToTable("OrderItems");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Output", b =>
@@ -170,6 +225,10 @@ namespace Janari0.Services.Migrations
                     b.HasKey("OutputId")
                         .HasName("PK__Output__CE760946B23FB18C");
 
+                    b.HasIndex("BuyerId");
+
+                    b.HasIndex("OrderId");
+
                     b.ToTable("Output", (string)null);
                 });
 
@@ -202,9 +261,45 @@ namespace Janari0.Services.Migrations
 
                     b.HasIndex("OutputId");
 
+                    b.HasIndex("ProductSaleId");
+
                     b.HasIndex("SellerId");
 
-                    b.ToTable("OutputItems", (string)null);
+                    b.ToTable("OutputItems");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.PeerChallenge14072025", b =>
+                {
+                    b.Property<int>("PeerChallenge14072025Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PeerChallenge14072025Id"));
+
+                    b.Property<int>("ChallengeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChallengedId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ChallengerId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("InvitationStatus")
+                        .HasColumnType("int");
+
+                    b.HasKey("PeerChallenge14072025Id");
+
+                    b.HasIndex("ChallengeId");
+
+                    b.HasIndex("ChallengedId");
+
+                    b.HasIndex("ChallengerId");
+
+                    b.ToTable("PeerChallenge14072025s");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Photo", b =>
@@ -228,7 +323,7 @@ namespace Janari0.Services.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("Photos", (string)null);
+                    b.ToTable("Photos");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Product", b =>
@@ -256,7 +351,7 @@ namespace Janari0.Services.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.ProductsSale", b =>
@@ -321,6 +416,10 @@ namespace Janari0.Services.Migrations
                     b.HasKey("SellerId")
                         .HasName("PK__Seller__7FE3DBA17838C381");
 
+                    b.HasIndex("ProductSaleId");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("Seller", (string)null);
                 });
 
@@ -372,7 +471,42 @@ namespace Janari0.Services.Migrations
 
                     b.HasIndex("LocationId");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.UserChallenge14072025", b =>
+                {
+                    b.Property<int>("UserChallenge14072025Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserChallenge14072025Id"));
+
+                    b.Property<DateTime?>("AcceptanceDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ChallengeId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FinishedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("NumberOfCompletedTasks")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UserChallenge14072025Id");
+
+                    b.HasIndex("ChallengeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserChallenge14072025s");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Buyer", b =>
@@ -393,6 +527,17 @@ namespace Janari0.Services.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Janari0.Services.Database.ChallengeReward14072025", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.Challenge14072025", "Challenge")
+                        .WithMany()
+                        .HasForeignKey("ChallengeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Challenge");
+                });
+
             modelBuilder.Entity("Janari0.Services.Database.Order", b =>
                 {
                     b.HasOne("Janari0.Services.Database.Buyer", "Buyer")
@@ -404,6 +549,40 @@ namespace Janari0.Services.Migrations
                     b.Navigation("Buyer");
                 });
 
+            modelBuilder.Entity("Janari0.Services.Database.OrderItem", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.Order", "Order")
+                        .WithMany("OrderItems")
+                        .HasForeignKey("OrderId")
+                        .HasConstraintName("FK_OrderItems_Orders");
+
+                    b.HasOne("Janari0.Services.Database.ProductsSale", "ProductSale")
+                        .WithMany("OrderItems")
+                        .HasForeignKey("ProductSaleId")
+                        .HasConstraintName("FK_OrderItems_ProductsSale");
+
+                    b.Navigation("Order");
+
+                    b.Navigation("ProductSale");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.Output", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.Buyer", "Buyer")
+                        .WithMany("Outputs")
+                        .HasForeignKey("BuyerId")
+                        .HasConstraintName("FK_Output_Buyer");
+
+                    b.HasOne("Janari0.Services.Database.Order", "Order")
+                        .WithMany("Outputs")
+                        .HasForeignKey("OrderId")
+                        .HasConstraintName("FK_Output_Orders");
+
+                    b.Navigation("Buyer");
+
+                    b.Navigation("Order");
+                });
+
             modelBuilder.Entity("Janari0.Services.Database.OutputItem", b =>
                 {
                     b.HasOne("Janari0.Services.Database.Output", "Output")
@@ -412,6 +591,11 @@ namespace Janari0.Services.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .HasConstraintName("FK_OutputItems_Output");
 
+                    b.HasOne("Janari0.Services.Database.ProductsSale", "ProductSale")
+                        .WithMany("OutputItems")
+                        .HasForeignKey("ProductSaleId")
+                        .HasConstraintName("FK_OutputItems_ProductsSale");
+
                     b.HasOne("Janari0.Services.Database.Seller", "Seller")
                         .WithMany("OutputItems")
                         .HasForeignKey("SellerId")
@@ -419,7 +603,36 @@ namespace Janari0.Services.Migrations
 
                     b.Navigation("Output");
 
+                    b.Navigation("ProductSale");
+
                     b.Navigation("Seller");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.PeerChallenge14072025", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.Challenge14072025", "Challenge")
+                        .WithMany()
+                        .HasForeignKey("ChallengeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Janari0.Services.Database.User", "Challenged")
+                        .WithMany()
+                        .HasForeignKey("ChallengedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Janari0.Services.Database.User", "Challenger")
+                        .WithMany()
+                        .HasForeignKey("ChallengerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Challenge");
+
+                    b.Navigation("Challenged");
+
+                    b.Navigation("Challenger");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Photo", b =>
@@ -464,6 +677,23 @@ namespace Janari0.Services.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Janari0.Services.Database.Seller", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.ProductsSale", "ProductSale")
+                        .WithMany("Sellers")
+                        .HasForeignKey("ProductSaleId")
+                        .HasConstraintName("FK_Seller_ProductsSale");
+
+                    b.HasOne("Janari0.Services.Database.User", "User")
+                        .WithMany("Sellers")
+                        .HasForeignKey("UserId")
+                        .HasConstraintName("FK_Seller_Users");
+
+                    b.Navigation("ProductSale");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Janari0.Services.Database.User", b =>
                 {
                     b.HasOne("Janari0.Services.Database.Location", "Location")
@@ -475,9 +705,26 @@ namespace Janari0.Services.Migrations
                     b.Navigation("Location");
                 });
 
+            modelBuilder.Entity("Janari0.Services.Database.UserChallenge14072025", b =>
+                {
+                    b.HasOne("Janari0.Services.Database.Challenge14072025", "Challenge")
+                        .WithMany()
+                        .HasForeignKey("ChallengeId");
+
+                    b.HasOne("Janari0.Services.Database.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("Challenge");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Janari0.Services.Database.Buyer", b =>
                 {
                     b.Navigation("Orders");
+
+                    b.Navigation("Outputs");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Location", b =>
@@ -485,6 +732,13 @@ namespace Janari0.Services.Migrations
                     b.Navigation("ProductsSales");
 
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("Janari0.Services.Database.Order", b =>
+                {
+                    b.Navigation("OrderItems");
+
+                    b.Navigation("Outputs");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Output", b =>
@@ -502,6 +756,12 @@ namespace Janari0.Services.Migrations
             modelBuilder.Entity("Janari0.Services.Database.ProductsSale", b =>
                 {
                     b.Navigation("Buyers");
+
+                    b.Navigation("OrderItems");
+
+                    b.Navigation("OutputItems");
+
+                    b.Navigation("Sellers");
                 });
 
             modelBuilder.Entity("Janari0.Services.Database.Seller", b =>
@@ -514,6 +774,8 @@ namespace Janari0.Services.Migrations
                     b.Navigation("Buyers");
 
                     b.Navigation("Products");
+
+                    b.Navigation("Sellers");
                 });
 #pragma warning restore 612, 618
         }

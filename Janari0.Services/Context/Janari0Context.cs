@@ -33,6 +33,14 @@ public partial class Janari0Context : DbContext
     public virtual DbSet<Seller> Sellers { get; set; }
 
     public virtual DbSet<User> Users { get; set; }
+    
+    public virtual DbSet<Challenge14072025> Challenge14072025s { get; set; }
+    
+    public virtual DbSet<UserChallenge14072025> UserChallenge14072025s { get; set; }
+    
+    public virtual DbSet<PeerChallenge14072025> PeerChallenge14072025s { get; set; }
+    
+    public virtual DbSet<ChallengeReward14072025> ChallengeReward14072025s { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

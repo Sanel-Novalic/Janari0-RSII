@@ -80,6 +80,17 @@ namespace Janari0.Services
                 {
                     opts.Condition((src, dest, srcMember) => srcMember != null);
                 });
+            
+            CreateMap<Challenge14072025InsertRequest, Database.Challenge14072025>();
+            CreateMap<Challenge14072025UpdateRequest, Database.Challenge14072025>();
+            CreateMap<ChallengeReward14072025InsertRequest, Database.ChallengeReward14072025>();
+            CreateMap<UserChallenge14072025InsertRequest, Database.UserChallenge14072025>();
+            CreateMap<UserChallenge14072025UpdateRequest, Database.UserChallenge14072025>();
+            CreateMap<PeerChallenge14072025InsertRequest, Database.PeerChallenge14072025>();
+            CreateMap<Database.Challenge14072025, Model.Challenge14072025>();
+            CreateMap<Database.UserChallenge14072025, Model.UserChallenge14072025>();
+            CreateMap<Database.ChallengeReward14072025, Model.ChallengeReward14072025>();
+            CreateMap<Database.PeerChallenge14072025, Model.PeerChallenge14072025>();
         }
     }
 }

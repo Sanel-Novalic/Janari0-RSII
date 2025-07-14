@@ -60,6 +60,7 @@ abstract class BaseProvider<T> with ChangeNotifier {
 
   Future<List<T>> get([dynamic search]) async {
     var url = "$_baseUrl$_endpoint";
+    print(url);
 
     if (search != null) {
       String queryString = getQueryString(search);
@@ -67,6 +68,7 @@ abstract class BaseProvider<T> with ChangeNotifier {
     }
 
     var uri = Uri.parse(url);
+    print(uri);
     Map<String, String> headers = await createHeaders();
     try {
       var response = await http!
