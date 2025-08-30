@@ -57,6 +57,10 @@ builder.Services.AddTransient<IOrdersService, OrdersService>();
 builder.Services.AddTransient<IOutputService, OutputService>();
 builder.Services.AddTransient<IPaymentService, PaymentService>();
 builder.Services.AddTransient<ISellersService, SellerService>();
+builder.Services.AddTransient<IChallenge14072025Service, Challenge14072025Service>();
+builder.Services.AddTransient<IUserChallenge14072025Service, UserChallenge14072025Service>();
+builder.Services.AddTransient<IPeerChallenge14072025Service, PeerChallenge14072025Service>();
+builder.Services.AddTransient<IChallengeReward14072025Service, ChallengeReward14072025Service>();
 builder.Services.AddScoped<IEmailProviderService, EmailProviderService>();
 builder.Services.AddAutoMapper(typeof(IUsersService));
 

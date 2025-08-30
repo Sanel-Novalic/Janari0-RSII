@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:janari0/firebase_options.dart';
+import 'package:janari0/screens/frmChallenges14072025.dart';
 import 'package:janari0/screens/main_screen.dart';
 import 'package:janari0/screens/register_screen.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -29,7 +30,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
           primarySwatch: Colors.green,
           fontFamily: GoogleFonts.montserrat().fontFamily),
-      home: auth.currentUser == null ? const MyHomePage() : const MainScreen(),
+      home: auth.currentUser == null ? const MyHomePage() : const FrmChallenges14072025(),
     );
   }
 }
@@ -204,10 +205,16 @@ class _MyHomePageState extends State<MyHomePage> {
       } else if (e.code == 'wrong-password') {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
             content: Text('Wrong password provided for that user.')));
+      } else if (e.code == 'network-request-failed') {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('Network error. Please check your connection and try again.')));
       } else {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(e.code)));
       }
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Connection error. Please try again.')));
     }
   }
 }
